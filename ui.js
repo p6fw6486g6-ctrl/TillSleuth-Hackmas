@@ -7,11 +7,12 @@ function sundae(r,verified=false){
  const layers=['01_bowl_back_shadow',mint&&'02_mint_detective',cream&&'03_vanilla_mr_chill',
    mint&&cream&&(!r||r.cogs!=null)&&'04_chocolate_toppings','05_bowl_front_rim',verified&&'06_single_cherry']
  const label=[mint&&'Mint chip detective',cream&&'Mr. Chill in sunglasses','glass sundae',verified&&'one cherry'].filter(Boolean).join(', ')
- return `<div class="sundae" role="img" aria-label="${label}">${layers.filter(Boolean).map(n=>`<img src="/art/${n}.png" width="1200" height="952" alt="" ${n.startsWith('06')?'data-cherry="true"':''}>`).join('')}</div>`
+ return `<div class="sundae" role="img" aria-label="${label}">${layers.filter(Boolean).map(n=>`<img src="./${n}.png" width="1200" height="952" alt="" ${n.startsWith('06')?'data-cherry="true"':''}>`).join('')}</div>`
 }
 let data,index=0
 async function load(action='data'){
- const res=await fetch('/'+action,action==='data'?{}:{method:'POST',body:data.token})
+ if(action!=='data')throw Error('Read-only static demonstration')
+ const res=await fetch('./data.json')
  if(!res.ok){main.textContent='Review changed. Refresh to inspect the current evidence.';return}
  data=await res.json()
  if(main.hasAttribute('data-direct') && (data.guest!==true || data.token!==null || data.rule!==null || data.history.length)) throw Error('Guest data required')
@@ -19,7 +20,7 @@ async function load(action='data'){
 }
 if(main.hasAttribute('data-direct')){
  load().catch(()=>{
-  main.innerHTML='<p role="alert">The sample could not load.</p><a href="/sample">Retry</a> <a href="/">Introduction</a>'
+  main.innerHTML='<p role="alert">The sample could not load.</p><a href="./sample.html">Retry</a> <a href="./index.html">Introduction</a>'
  })
 }else{
  document.querySelector('#art').innerHTML=sundae()
@@ -62,7 +63,7 @@ function draw(){
  <p>${invoice.label} · ${money(invoice.amount)} · ${invoice.vendor}</p>`:
  r.gap?'Check the remittance. The bank difference is unconfirmed. No recovery is assumed.':'All required statements reconciled.'
  document.body.classList.toggle('guest',guest)
- if(guest) document.querySelector('header small').innerHTML='<a class="intro" href="/">← Introduction</a>'
+ if(guest) document.querySelector('header small').innerHTML='<a class="intro" href="./index.html">← Introduction</a>'
  main.innerHTML=`<nav aria-label="Choose a close"><select aria-label="Store and period">${views.map((c,i)=>`<option ${index===i?'selected':''}>${c.store} · ${c.period}${captions[i]}</option>`).join('')}</select></nav>
  <p><b>${guest?'Read-only guest sample':'Private owner sample'}</b> · Fictional USD</p>
  <section class="grid"><div><h2 tabindex="-1">${heading}</h2>${r.period} · As of ${r.asof}
@@ -95,7 +96,7 @@ function draw(){
  ${line('Reviews without rule',data.cold.metrics.label_reviews)}${line(guest?'Reviews in preview':'Reviews now',compare.metrics.label_reviews)}
  ${line('Exact matches',compare.metrics.matches)}
  <details><summary>Compare input hashes</summary><pre>Without rule\n${data.cold.digest}\nComparison\n${compare.digest}</pre></details></article>
- <article><h3>Statement evidence</h3><nav><a href="/review.json" download>Export review pack</a></nav><p>Raw amounts in cents. Franchise rate applies to net sales. Each row includes its SHA-256 hash.</p>
+ <article><h3>Statement evidence</h3><nav><a href="./data.json" download>Export review pack</a></nav><p>Raw amounts in cents. Franchise rate applies to net sales. Each row includes its SHA-256 hash.</p>
  ${r.rows.map(e=>`<details class="raw"><summary>${e.row.id}</summary><pre>${JSON.stringify(e,null,2)}</pre></details>`).join('')}</article>`
  const go=i=>{index=i;draw()}
  main.querySelector('select').onchange=e=>go(e.target.selectedIndex)
