@@ -1,0 +1,16 @@
+{
+  "mode": "gateway-response",
+  "model": "gemini-3.1-flash-lite",
+  "model_attempts": 1,
+  "model_calls": 1,
+  "elapsed_ms": 651,
+  "origin": "synthetic",
+  "evidence": "Mallow Pier-2026-10-invoice",
+  "category": "inventory_purchase",
+  "status": "owner_review_required",
+  "stage": "finished",
+  "stub_calls": 0,
+  "scope_digest": "4ade2408ef6d1bbce38efb62545123ef9c0e519b0968b938874a8c76131357de",
+  "request_digest": "2a9811824cf8d5f73f95ebbdddb17b90b0a3b9fb7c7dd360bdd96a3d5606d831",
+  "response_digest": "4c6a739efb7b018bfa3805ee1101a20a3dca13fbff81f2c6aff57609d029838f"
+}
